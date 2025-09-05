@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Teachers' Day - Tribute to Sayan Mitra</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(to bottom, #fceabb, #f8b500);
+      color: #333;
+      overflow-x: hidden;
+    }
+    #scrollPrompt {
+      position: fixed;
+      top: 20px;
+      width: 100%;
+      text-align: center;
+      font-size: 1.5rem;
+      color: #444;
+      text-shadow: 0 0 10px rgba(255,255,255,0.6);
+      transition: opacity 0.8s;
+      opacity: 1;
+      z-index: 100;
+    }
+    header {
+      text-align: center;
+      padding: 100px 20px 50px;
+      font-size: 2.5rem;
+      font-weight: bold;
+      color: #444;
+      text-shadow: 0 0 15px rgba(255,255,255,0.8);
+      opacity: 0;
+      transform: translateY(50px);
+      transition: all 1s ease-out;
+    }
+    .card {
+      width: 400px;
+      height: 300px;
+      margin: 50px auto;
+      padding: 40px;
+      background: rgba(255,255,255,0.8);
+      border: 2px solid #fff;
+      border-radius: 20px;
+      text-align: center;
+      box-shadow: 0 0 25px rgba(255,255,255,0.6);
+      position: relative;
+      opacity: 0;
+      transform: translateY(50px);
+      transition: all 1s ease-out;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .circle {
+      width: 200px;
+      height: 200px;
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      border-radius: 50%;
+      background: linear-gradient(135deg, #a1c4fd, #c2e9fb);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 0 30px rgba(255,255,255,0.9);
+      transition: transform 1s ease, opacity 1s ease;
+      z-index: 10;
+    }
+    .circle.vanish {
+      transform: translate(-50%, -50%) scale(0.5);
+      opacity: 0;
+    }
+    .circle button {
+      background: white;
+      color: #4a90e2;
+      font-size: 1.2rem;
+      padding: 15px 25px;
+      border: 2px solid #4a90e2;
+      border-radius: 30px;
+      cursor: pointer;
+      box-shadow: 0 0 15px rgba(74,144,226,0.4);
+      transition: background 0.3s, color 0.3s;
+    }
+    .circle button:hover {
+      background: #4a90e2;
+      color: white;
+    }
+    .teacher-reveal {
+      margin-top: 30px;
+      opacity: 0;
+      transform: scale(0.8);
+      transition: all 1.2s ease;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      z-index: 5;
+      visibility: hidden;  /* Add this line */
+    }
+    .teacher-reveal.show {
+    opacity: 1;
+    transform: scale(1);
+    visibility: visible;
+}
+    #teacherImg {
+      width: 150px;
+      height: 150px;
+      border-radius: 50%;
+      border: 3px solid #fff;
+      box-shadow: 0 0 20px rgba(255,255,255,0.8);
+      display: block;
+      margin: 0 auto;
+    }
+    .teacher-reveal p {
+      text-align: center;
+      width: 100%;
+    }
+    footer {
+      margin-top: 100px;
+      text-align: center;
+      font-size: 1.2rem;
+      color: #555;
+      text-shadow: 0 0 10px rgba(255,255,255,0.8);
+      padding: 20px;
+    }
+    .show-on-scroll {
+      opacity: 0;
+      transform: translateY(50px);
+      transition: all 1s ease-out;
+    }
+    .show-on-scroll.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body>
+  <div id="scrollPrompt">Scroll Down ⬇️</div>
+  <header class="show-on-scroll">Happy Teachers' Day 🌼<br> Dedicated to <span style="color:#4a90e2">Sayan Mitra</span></header>
+
+  <div class="card show-on-scroll">
+    <div class="circle" id="magicCircle">
+      <button id="pushBtn">PUSH MEE!!!!</button>
+    </div>
+    <div class="teacher-reveal" id="teacherReveal">
+      <img src="Sayan Sir.jpg" id="teacherImg" alt="Sayan Mitra">
+      <p style="margin-top:15px; font-size:1.2rem; color:#444; text-shadow:0 0 10px rgba(255,255,255,0.6);">An Inspiration. A Guide. A Beacon of Peace.</p>
+    </div>
+  </div>
+
+  <footer>Presented By <strong>Pran Krishno Mondal</strong><br>Sound Source: ElevenLabs & CeeNija.com</footer>
+
+  <script>
+    const scrollPrompt = document.getElementById('scrollPrompt');
+    let promptHidden = false;
+    window.addEventListener('scroll', () => {
+      if (!promptHidden && window.scrollY > 20) {
+        scrollPrompt.style.opacity = 0;
+        promptHidden = true; // hide forever until refresh
+      }
+    });
+
+    // Scroll reveal effect
+    const scrollElements = document.querySelectorAll(".show-on-scroll, header, .card");
+
+    const elementInView = (el, dividend = 1) => {
+      const elementTop = el.getBoundingClientRect().top;
+      return (
+        elementTop <= (window.innerHeight || document.documentElement.clientHeight) / dividend
+      );
+    };
+
+    const elementOutofView = (el) => {
+      const elementTop = el.getBoundingClientRect().top;
+      return (
+        elementTop > (window.innerHeight || document.documentElement.clientHeight)
+      );
+    };
+
+    const displayScrollElement = (element) => {
+      element.classList.add("is-visible");
+    };
+
+    const hideScrollElement = (element) => {
+      element.classList.remove("is-visible");
+    };
+
+    const handleScrollAnimation = () => {
+      scrollElements.forEach((el) => {
+        if (elementInView(el, 1.25)) {
+          displayScrollElement(el);
+        } else if (elementOutofView(el)) {
+          hideScrollElement(el);
+        }
+      });
+    };
+
+    window.addEventListener("scroll", () => { 
+      handleScrollAnimation();
+    });
+
+    
+    const pushBtn = document.getElementById("pushBtn");
+    const circle = document.getElementById("magicCircle");
+    const teacherReveal = document.getElementById("teacherReveal");
+
+    // Initialize audio elements
+    const revealAudio = new Audio("reveal.mp3");
+    const peacefulAudio = new Audio("peaceful.mp3");
+    peacefulAudio.loop = true;
+    peacefulAudio.volume = 0.2;
+
+    // Add click event listener
+    pushBtn.addEventListener("click", function() {
+        // Add vanish class to circle
+        circle.classList.add("vanish");
+        
+        // Play reveal sound
+        revealAudio.play().catch(err => console.log("Audio playback failed:", err));
+        
+        // Wait for circle animation to complete before showing teacher
+        setTimeout(() => {
+            circle.style.display = "none"; // Hide circle completely
+            teacherReveal.classList.add("show");
+        }, 1000);
+
+        // Set up peaceful audio to play after reveal sound
+        revealAudio.onended = function() {
+            peacefulAudio.play().catch(err => console.log("Audio playback failed:", err));
+        };
+    });
+  </script>
+</body>
+</html>
